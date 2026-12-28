@@ -16,6 +16,9 @@ finish-args:
   - --filesystem=~/.minecraft/saves:ro
   - --filesystem=xdg-data/mcpelauncher/games/com.mojang/minecraftWorlds:ro
 
+  #for drag and drop world files
+  - --filesystem=host:ro
+
 cleanup:
   - /include
   - /lib/cmake
