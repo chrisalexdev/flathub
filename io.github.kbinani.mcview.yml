@@ -22,15 +22,11 @@ cleanup:
   - /lib/pkgconfig
   - '*.a'
   - '*.la'
-  
-# GIT_LFS_SKIP_SMUDGE=1 flatpak-builder --force-clean --user --install-deps-from=flathub --install ../mcview/flatpak io.github.kbinani.mcview.yml
 
 modules: 
   - name: mcview
     buildsystem: simple
-
     build-commands:
-
       # git clone -b base --recurse-submodules https://github.com/chrisalexdev/mcview
       # cd mcview
       # ln -s CMake cmake
@@ -40,6 +36,7 @@ modules:
       # cd mcview/build/mcview_artefacts/Release/
       # ./mcview 
 
+      # GIT_LFS_SKIP_SMUDGE=1 flatpak-builder --force-clean --user --install-deps-from=flathub --install ../mcview/flatpak io.github.kbinani.mcview.yml
       - ln -s CMake cmake  #(linux case)
       - > 
         cmake -S . -B build -G Ninja
@@ -68,7 +65,6 @@ modules:
       - install -Dm644 LICENSE /app/share/licenses/io.github.kbinani.mcview/LICENSE
 
     sources:
-    
       - type: git
         url: https://github.com/kbinani/mcview.git
         tag: 4.3.0-mac
@@ -93,7 +89,6 @@ modules:
         dest: _deps/leveldb
 
       #other libs
-
       - type: git
         url: https://github.com/jarro2783/cxxopts.git
         # tag: v3.3.1
@@ -154,9 +149,8 @@ modules:
         sha256: 1b628d8651e381b0efa1ec1dd951b9e65e2870642ae6c803c3db379b10c51845
         dest: _deps/icu
 
-
+      #paths
       - type: patch
         path: linux-build.patch
       - type: dir
         path: share
-#         path: share
