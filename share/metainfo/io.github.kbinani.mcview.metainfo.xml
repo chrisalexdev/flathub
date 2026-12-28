@@ -36,7 +36,7 @@
 
 
 
-    <!-- addtionalnal for flathub also copyed from steam bazaar and discord https://github.com/flathub/com.discordapp.Discord/blob/master/com.discordapp.Discord.appdata.xml https://gitlab.gnome.org/World/bazaar/-/blob/main/data/io.github.kolunmi.Bazaar.metainfo.xml.in?ref_type=heads -->
+   <!-- flathub required -->
   <content_rating type="oars-1.1" />
   <project_license>GPL-3.0-or-later</project_license>
 
@@ -48,21 +48,13 @@
   <url type="vcs-browser">https://github.com/kbinani/mcview</url>
   <url type="bugtracker">https://github.com/chrisalexdev/mcview/issues/new</url>
   <url type="contact">mailto:kbinani.bt@gmail.com</url>
-  <!--  <url type="translate">https://github.com/kbinani/mcview/tree/master/Resource</url>  -->
-
-  <!--  <url type="bugtracker">https://github.com/kbinani/mcview/issues/new</url>  -->
-  <!--  <url type="bugtracker">https://github.com/flathub/io.github.kbinani.mcview/issues/new</url>  -->
-  <!--  <url type="bugtracker">https://github.com/chrisalexdev/mcview/issues/new</url>  -->
-  <!--  <url type="help">https://github.com/flathub/io.github.kbinani.mcview/wiki</url>  -->
 
 
-
-
-    <!-- optional but ads aura -->
+   <!-- additional-->
   <translation type="gettext">mcview</translation>
 
   <branding>
-    <!-- i actually searched for this #586166 #213038 -->
+    <!-- #586166 #213038 . -->
     <color type="primary" scheme_preference="light">#5c686f</color>
     <color type="primary" scheme_preference="dark">#252f34</color>
   </branding>
@@ -70,19 +62,19 @@
   <supports>
     <control>pointing</control>
     <control>keyboard</control>
-    <!-- <control>gamepad</control> idk probably ? -->
+    <!-- <control>gamepad</control> ? -->
   </supports>
   <requires>
        <!-- <display_length compare="ge">2</display_length> -->
     <internet>offline-only</internet>
   </requires>
-    <!-- i may port thier other libs outside of launchpad but not sure -->
+    <!-- maybe other libs for later? -->
   <provides>
     <binary>mcview</binary>
   </provides>
   <update_contact>pro.chrisalex@gmail.com</update_contact>
 
-    <!-- sigh -->
+    <!-- releases -->
   <releases>
     <release version="4.3.0" date="2025-11-10">
       <description>
