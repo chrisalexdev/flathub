@@ -50,6 +50,7 @@
   <url type="contact">mailto:kbinani.bt@gmail.com</url>
 
 
+    
    <!-- additional-->
   <translation type="gettext">mcview</translation>
 
@@ -64,13 +65,15 @@
     <control>keyboard</control>
     <!-- <control>gamepad</control> ? -->
   </supports>
+    
   <requires>
        <!-- <display_length compare="ge">2</display_length> -->
     <internet>offline-only</internet>
   </requires>
-    <!-- maybe other libs for later? -->
+
   <provides>
     <binary>mcview</binary>
+    <!-- maybe other libs for later? -->
   </provides>
   <update_contact>pro.chrisalex@gmail.com</update_contact>
 
