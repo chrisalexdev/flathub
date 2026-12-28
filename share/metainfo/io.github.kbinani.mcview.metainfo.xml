@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-    <!-- god i hate 2-space tabs -->
+    <!-- 2 space tabs.. -->
   <id>io.github.kbinani.mcview</id>
   
   <name>mcview</name>
