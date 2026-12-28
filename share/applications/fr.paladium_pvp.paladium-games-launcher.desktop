@@ -1,0 +1,36 @@
+[Desktop Entry]
+Version=1.5
+X-App-Version=V13.0.5.0
+Type=Application
+Name=Paladium Games Launcher
+
+GenericName=Paladium Minecraft Java Launcher
+GenericName[fr]=Lanceur Paladium Minecraft Java
+Comment=Paladium is the most popular french PVP-faction server. We offer an exclusive adventure on Minecraft!
+Comment[fr]=Paladium est le premier serveur PVP faction français. Nous proposons une aventure exclusive sur Minecraft !
+
+Icon=fr.paladium_pvp.paladium-games-launcher
+Categories=Game;AdventureGame;RolePlaying;
+Keywords=minecraft;paladium;pvp;faction;modded;launcher;fuzeiii;
+Keywords[fr]=minecraft;paladium;pvp;faction;moddé;launcher;serveur;fuzeiii;
+
+Exec=paladium-games %u
+Terminal=false
+StartupWMClass=sun-awt-X11-XFramePeer
+SingleMainWindow=false
+PrefersNonDefaultGPU=true
+MimeType=x-scheme-handler/paladium;
+
+Actions=EnableClassicIcon;DisableClassicIcon;
+
+[Desktop Action EnableClassicIcon]
+Name=Use Classic Icon
+Name[fr]=Utiliser l'icône classique
+Icon=fr.paladium_pvp.paladium-games-launcher-classic
+Exec=paladium-games --classic-icon
+
+[Desktop Action DisableClassicIcon]
+Name=Use Default Icon
+Name[fr]=Utiliser l'icône par défaut
+Icon=fr.paladium_pvp.paladium-games-launcher
+Exec=paladium-games --default-icon
