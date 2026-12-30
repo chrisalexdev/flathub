@@ -31,13 +31,17 @@ PALADIUM © 2026 Tous Droits Réservés
 # Known issues / FAQ
 the server is on a very old version of miencraft (1.7) so a few libraries have problems
 - "cant toggle fullscreen"
-fixable in dysplay settings or use linux native alt+F12 or alt+F11 or Super+F, do **NOT** use F11 to toggle fullscreen
+
+  this is also a problem with the official app image, fixable in dysplay settings or use linux native `alt + F12` or `alt + F11` or `Super + F`, do **NOT** use `F11` to toggle fullscreen
 - "blackflicker / no sound when closing or trying to fullscreen"
-disable adaptive synch in dysplay settings
-- "Twitch Broadcasting Unavailable" 
-this is normal and a deprecated feature since 2017
+  
+  see above or disable adaptive synch in dysplay settings
+- "Twitch Broadcasting Unavailable"
+  
+  this is normal and a deprecated feature since 2017
 - cannot cahnge ressource pack
-there is a java hardcoded file, go to `~/.var/app/fr.paladium_pvp.launcher/.paladium/games/paladium/resourcepacks` isntead
+  
+  a helper is present in the flatpak that is suppsoed to take care of the issue, if it doesnt work then there is a java hardcoded file, go to `~/.var/app/fr.paladium_pvp.launcher/.paladium/games/paladium/resourcepacks` isntead
 
 # Acknolegement
 - [AppImage-to-Flatpak Template](https://github.com/boredsquirrel/Appimage-To-Flatpak)
