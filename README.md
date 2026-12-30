@@ -43,6 +43,9 @@ the server is on a very old version of miencraft (1.7) so a few libraries have p
   
   a helper is present in the flatpak that is suppsoed to take care of the issue, if it doesnt work then go to `~/.var/app/fr.paladium_pvp.launcher/.paladium/games/paladium/resourcepacks` isntead, the issue is caused by the fact that it is a java hardcoded file
 
+- "the minecraft instance is in the same window group as the launcher"
+
+  yes
 # Acknolegement
 - [AppImage-to-Flatpak Template](https://github.com/boredsquirrel/Appimage-To-Flatpak)
 - [unappimage](https://github.com/refi64/unappimage)
