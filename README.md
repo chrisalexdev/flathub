@@ -41,7 +41,7 @@ the server is on a very old version of miencraft (1.7) so a few libraries have p
   this is normal and a deprecated feature since 2017
 - cannot cahnge ressource pack
   
-  a helper is present in the flatpak that is suppsoed to take care of the issue, if it doesnt work then there is a java hardcoded file, go to `~/.var/app/fr.paladium_pvp.launcher/.paladium/games/paladium/resourcepacks` isntead
+  a helper is present in the flatpak that is suppsoed to take care of the issue, if it doesnt work then go to `~/.var/app/fr.paladium_pvp.launcher/.paladium/games/paladium/resourcepacks` isntead, the issue is caused by the fact that it is a java hardcoded file
 
 # Acknolegement
 - [AppImage-to-Flatpak Template](https://github.com/boredsquirrel/Appimage-To-Flatpak)
