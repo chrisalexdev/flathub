@@ -4,7 +4,6 @@ runtime-version: '25.08'
 sdk: org.freedesktop.Sdk
 command: paladium-games #%u
 #separate-locales: false
-
 #chrome-sandbox at some point
 
 finish-args:
@@ -26,10 +25,6 @@ finish-args:
   - --persist=.paladium
   - --persist=.minecraft #avoids saving things issues
 
-  # - --filesystem=xdg-data/icons:create #so that the multiple launcher windwos dont overwrite flatpak icons
-  # - --filesystem=xdg-data/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher.svg:create
-  # - --filesystem=xdg-data/applications/fr.paladium_pvp.launcher.desktop:create
-  # - --filesystem=xdg-data/icons:create
   # - --filesystem=xdg-data/icons/hicolor/scalable/apps:create
   - --filesystem=xdg-data/icons:create #doesnt work proprally without
 
@@ -75,11 +70,7 @@ modules:
       - install -Dm644 icons/hicolor/scalable/apps/fr.paladium_pvp.launcher.svg /app/share/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-default.svg
       - install -Dm644 icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic.svg /app/share/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic.svg
       - install -Dm644 icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic-full.svg /app/share/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic-full.svg
-    #flathub overwrite
-    #  - install -Dm644 icons/hicolor/scalable/apps/fr.paladium_pvp.launcher.svg /app/share/paladium-games/icons/default.svg
-     # - install -Dm644 icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic.svg /app/share/paladium-games/icons/classic.svg
-    #  - install -Dm644 icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic-full.svg /app/share/paladium-games/icons/classic-full.svg
-    
+      
     # cleanup: already in .sh
     #   - squashfs-root
 
@@ -94,165 +85,6 @@ modules:
         dest-filename: paladium-games #name used by the appimage, maybe rename to avoid confusion ?
         commands: 
           #enable classic icon too larp
-          #StartupWMClass=java-lang-Thread has replaced the official StartupWMClass=fr-paladium-Launcher accruyally StartupWMClass=sun-awt-X11-XFramePeer
-          # - |
-          #   if [ "$1" = "--toggle-icon" ]; then
-          #     STATE_FILE="$XDG_CONFIG_HOME/icon-state"
-          #     mkdir -p "$XDG_CONFIG_HOME"
-          #     CURRENT=$(cat "$STATE_FILE" 2>/dev/null || echo "default")
-
-          #     if [ "$CURRENT" = "default" ]; then
-          #       NEXT="classic"
-          #       ICON_NAME="fr.paladium_pvp.launcher-classic"
-          #       ICON_FILE="/app/share/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic.svg"
-          #     else
-          #       NEXT="default"
-          #       ICON_NAME="fr.paladium_pvp.launcher"
-          #       ICON_FILE="/app/share/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher.svg"
-          #     fi
-
-          #     DESKTOP_CONTENT=$(sed "s|^Icon=.*|Icon=$ICON_NAME|" /app/share/applications/fr.paladium_pvp.launcher.desktop)
-
-          #     python3 - "$ICON_FILE" "$DESKTOP_CONTENT" << 'EOF'
-          #   import sys, dbus, os
-
-          #   icon_path, desktop_data = sys.argv[1], sys.argv[2]
-          #   bus = dbus.SessionBus()
-          #   portal = bus.get_object("org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop")
-          #   iface = dbus.Interface(portal, "org.freedesktop.portal.DynamicLauncher")
-
-          #   with open(icon_path, "rb") as f:
-          #       fd = dbus.types.UnixFd(f)
-          #       token = iface.PrepareInstall(
-          #           "",
-          #           "Paladium Games Launcher",
-          #           fd,
-          #           {"launcher_type": dbus.UInt32(1), "editable_name": dbus.Boolean(False), "editable_icon": dbus.Boolean(False)}
-          #       )
-          #   iface.Install(token, "fr.paladium_pvp.launcher.desktop", desktop_data, {})
-          #   EOF
-
-          #     echo "$NEXT" > "$STATE_FILE"
-          #     echo "Toggled icon to: $NEXT"
-          #     exit 0
-          #   fi
-          #   DESKTOP_SRC="/app/share/applications/fr.paladium_pvp.launcher.desktop"
-          #   DESKTOP_DST="$HOME/.local/share/applications/fr.paladium_pvp.launcher.desktop"
-          #   cp "$DESKTOP_SRC" "$DESKTOP_DST"
-          #   touch "$DESKTOP_DST"
-          # - |
-          #   SRC_DIR="/app/share/icons/hicolor/scalable/apps"
-          #   TARGET="$HOME/.local/share/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher.svg"
-          #   DESKTOP_SRC="/app/share/applications/fr.paladium_pvp.launcher.desktop"
-          #   DESKTOP_DST="$HOME/.local/share/applications/fr.paladium_pvp.launcher.desktop"
-
-          #   if [ ! -s "$TARGET" ]; then
-          #     cp "$SRC_DIR/fr.paladium_pvp.launcher.svg" "$TARGET" 2>/dev/null || true
-          #   fi
-
-          #   if [ "$1" = "--toggle-icon" ]; then
-          #     STATE_FILE="$XDG_CONFIG_HOME/icon-state"
-          #     mkdir -p "$XDG_CONFIG_HOME"
-          #     CURRENT=$(cat "$STATE_FILE" 2>/dev/null || echo "default")
-
-          #     if [ "$CURRENT" = "default" ]; then
-          #       cp "$SRC_DIR/fr.paladium_pvp.launcher-classic.svg" "$TARGET"
-          #       echo "classic" > "$STATE_FILE"
-          #       echo "Switched to classic icon."
-          #     else
-          #       cp "$SRC_DIR/fr.paladium_pvp.launcher.svg" "$TARGET"
-          #       echo "default" > "$STATE_FILE"
-          #       echo "Switched to default icon."
-          #     fi
-
-          #     cp "$DESKTOP_SRC" "$DESKTOP_DST" 2>/dev/null || true
-          #     touch "$DESKTOP_DST" 2>/dev/null || true
-          #     exit 0
-          # #   fi
-          # - |
-          #   SRC_DIR="/app/share/icons/hicolor/scalable/apps"
-
-          #   ICON_DIR="$HOME/.local/share/icons/hicolor/scalable/apps"
-          #   TARGET="$ICON_DIR/fr.paladium_pvp.launcher.svg"
-
-          #   CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
-          #   STATE_FILE="$CONFIG_DIR/paladium-icon-state"
-
-          #   mkdir -p "$ICON_DIR" "$CONFIG_DIR"
-
-          #   # Install default icon if it doesn't exist yet
-          #   if [ ! -s "$TARGET" ]; then
-          #       cp "$SRC_DIR/fr.paladium_pvp.launcher.svg" "$TARGET"
-          #   fi
-
-          #   if [ "$1" = "--toggle-icon" ]; then
-
-          #       CURRENT=$(cat "$STATE_FILE" 2>/dev/null || echo "default")
-
-          #       if [ "$CURRENT" = "default" ]; then
-          #           cp "$SRC_DIR/fr.paladium_pvp.launcher-classic.svg" "$TARGET"
-          #           echo "classic" > "$STATE_FILE"
-          #           echo "Switched to classic icon."
-          #       else
-          #           cp "$SRC_DIR/fr.paladium_pvp.launcher.svg" "$TARGET"
-          #           echo "default" > "$STATE_FILE"
-          #           echo "Switched to default icon."
-          #       fi
-
-          #       # Rebuild the hicolor icon cache if available
-          #       if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-          #           gtk-update-icon-cache -f -t "$HOME/.local/share/icons/hicolor" 2>/dev/null || true
-          #       fi
-
-          #       exit 0
-          #   fi
-
-          # - |
-          #   SRC_DIR="/app/share/icons/hicolor/scalable/apps"
-          #   THEME_DIR="$HOME/.local/share/icons/hicolor"
-          #   ICON_DIR="$THEME_DIR/scalable/apps"
-          #   TARGET="$ICON_DIR/fr.paladium_pvp.launcher.svg"
-
-          #   CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}"
-          #   STATE_FILE="$CONFIG_DIR/flatpak-toggle-icon"
-
-          #   mkdir -p "$ICON_DIR" "$CONFIG_DIR"
-
-          #   # Install default icon if it doesn't exist yet
-          #   if [ ! -s "$TARGET" ]; then
-          #       cp "$SRC_DIR/fr.paladium_pvp.launcher.svg" "$TARGET"
-          #       touch "$ICON_DIR" "$THEME_DIR"
-          #   fi
-
-          #   if [ "$1" = "--toggle-icon" ]; then
-          #       CURRENT=$(cat "$STATE_FILE" 2>/dev/null || echo "default")
-
-          #       if [ "$CURRENT" = "default" ]; then
-          #           NEXT_SRC="$SRC_DIR/fr.paladium_pvp.launcher-classic.svg"
-          #           NEXT_STATE="classic"
-          #       else
-          #           NEXT_SRC="$SRC_DIR/fr.paladium_pvp.launcher.svg"
-          #           NEXT_STATE="default"
-          #       fi
-
-          #       # Atomic replacement so the desktop never reads a half-written file
-          #       TMP_FILE=$(mktemp "$ICON_DIR/.icon-toggle-XXXXXX")
-          #       cp "$NEXT_SRC" "$TMP_FILE"
-          #       mv -f "$TMP_FILE" "$TARGET"
-
-          #       echo "$NEXT_STATE" > "$STATE_FILE"
-          #       echo "Switched to $NEXT_STATE icon."
-
-          #       # 1. Update directory timestamps (triggers GNOME / KDE file watchers)
-          #       touch "$ICON_DIR" "$THEME_DIR"
-
-          #       # 2. Rebuild the hicolor icon cache if available
-          #       if command -v gtk-update-icon-cache >/dev/null 2>&1; then
-          #           gtk-update-icon-cache -f -t "$THEME_DIR" 2>/dev/null || true
-          #       fi
-
-          #       exit 0
-          #   fi
           - |
             APP_ID="${FLATPAK_ID:?FLATPAK_ID is not set}"
             SRC_DIR="/app/share/icons/hicolor/scalable/apps"
@@ -311,15 +143,9 @@ modules:
 
                 exit 0
             fi
-
-
           #just so that there isnt an erro, harmless
           - export JAVA_HOME="/app/extra/bin/usr/lib/jre"
           - export PATH="$JAVA_HOME/bin:$PATH"
-          #black flicker fix borderless
-          # - export ALSOFT_DRIVERS="pulse" #may fix?
-          #- export _JAVA_OPTIONS="-Dorg.lwjgl.opengl.Window.undecorated=true"
-
           - exec /app/extra/bin/paladium-games "$@"
 
       - type: file
@@ -334,19 +160,6 @@ modules:
             mkdir -p "$REAL_DIR" 2>/dev/null || true
             exec /usr/bin/xdg-open "$TARGET"
 
-
     #paths
       - type: dir
         path: share
-
-
-  # - name: xrandr #pulse audio restart fix
-  #   buildsystem: autotools
-  #   sources:
-  #     - type: archive
-  #       url: https://x.org/releases/individual/app/xrandr-1.5.4.tar.xz
-  #       sha256: 2cafccb2aaf2491a4068676117a0d4f90ab307724b96fffc54cd1da953779400
-      # - type: git
-      #   url: https://gitlab.freedesktop.org/xorg/app/xrandr.git
-      #   tag: xrandr-1.5.4
-      #   commit: 1a6e9c3b56d8b06ab0c10993fd70e2b56bdd0182
