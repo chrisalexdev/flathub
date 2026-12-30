@@ -28,7 +28,7 @@ PALADIUM © 2026 Tous Droits Réservés
 
 © 2026 Recube
 
-# Known issues
+# Known issues / FAQ
 the server is on a very old version of miencraft (1.7) so a few libraries have problems
 - "cant toggle fullscreen"
 fixable in dysplay settings or use linux native alt+F12 or alt+F11 or Super+F, do **NOT** use F11 to toggle fullscreen
