@@ -59,6 +59,7 @@ modules:
       - install -Dm755 ./apply_extra.sh /app/bin/apply_extra
       - install -Dm755 paladium-games /app/bin/paladium-games
       - install -Dm755 xdg-open /app/bin/xdg-open #ressource pack fix
+      - install -Dm755 toggle-icon.sh /app/bin/flatpak-icon-toggle.sh
       
       # Install Desktop Entry, AppStream MetaInfo, Icon, and License # en fait sur le xml
       - install -Dm644 applications/fr.paladium_pvp.launcher.desktop /app/share/applications/fr.paladium_pvp.launcher.desktop
@@ -147,6 +148,7 @@ modules:
           - export JAVA_HOME="/app/extra/bin/usr/lib/jre"
           - export PATH="$JAVA_HOME/bin:$PATH"
           - exec /app/extra/bin/paladium-games "$@"
+          - . /app/bin/flatpak-icon-toggle.sh "$@"
 
       - type: file
         path: apply_extra.sh
