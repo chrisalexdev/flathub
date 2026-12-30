@@ -46,4 +46,5 @@ the server is on a very old version of miencraft (1.7) so a few libraries have p
 # Acknolegement
 - [AppImage-to-Flatpak Template](https://github.com/boredsquirrel/Appimage-To-Flatpak)
 - [unappimage](https://github.com/refi64/unappimage)
+- [flatpak-toggle-icon](https://github.com/chrisalexdev/flatpak-toggle-icon)
 - [chrisalexdev](https://github.com/chrisalexdev)
