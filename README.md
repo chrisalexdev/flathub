@@ -2,8 +2,8 @@
 
 Minecraft: top-down 2D map viewer for Minecraft Java and Bedrock
 
-![overworld](https://raw.githubusercontent.com/kbinani/mcview/master/image/ss1.png)
-![nether](https://raw.githubusercontent.com/kbinani/mcview/master/image/ss2.png)
+![overworld](https://raw.githubusercontent.com/chrisalexdev/mcview/refs/heads/base/image/store/flathub/b0whvxd.png)
+![nether](https://raw.githubusercontent.com/chrisalexdev/mcview/refs/heads/base/image/store/flathub/2j66d0s.png)
 ![the_end](https://raw.githubusercontent.com/kbinani/mcview/master/image/ss3.png)
 
 # Install
