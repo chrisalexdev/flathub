@@ -10,7 +10,7 @@ Minecraft: top-down 2D map viewer for Minecraft Java and Bedrock
 
 - Microsoft Store: https://www.microsoft.com/store/productId/9N91B7RLJV9F
 - App Store: https://apps.apple.com/us/app/mcview/id1471176644
-- Flathub 
+- Flathub : 
 
 # Build
 
@@ -41,4 +41,4 @@ GIT_LFS_SKIP_SMUDGE=1 flatpak-builder --force-clean --user --install-deps-from=f
 - je2be-core: https://github.com/kbinani/je2be-core
 - libminecraft-file: https://github.com/kbinani/libminecraft-file
 - Android SDK Sources: https://github.com/AndroidSDKSources/android-sdk-sources-for-api-level-28
-- 
+  
