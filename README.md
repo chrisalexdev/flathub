@@ -36,12 +36,15 @@ flatpak-builder --user --install --install-deps-from=flathub --force-clean build
 ```
 ```
 # 1. Clone the Flathub
-git clone "https://github.com/"flathub/io.github.kbinani.mcview.git
+git clone https://github.com/flathub/io.github.kbinani.mcview.git
 cd io.github.kbinani.mcview
+
 # 2. Build and install for the current user (automatically installs required SDKs)
 flatpak-builder --user --install --install-deps-from=flathub --force-clean build-dir io.github.kbinani.mcview.yml
+
 # 3. Run the application
 flatpak run io.github.kbinani.mcview
+
 # 4. (Optional) Remove temporary build files to free disk space
 rm -rf .flatpak-builder build-dir
 ```
