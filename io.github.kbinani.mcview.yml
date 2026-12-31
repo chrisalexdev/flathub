@@ -8,13 +8,12 @@ finish-args:
   - --share=ipc
   - --socket=fallback-x11
   - --socket=wayland
-  # uses OpenGL rendering GPU acceleration if needed # for map rendring it would be better yeah ig
+  # uses OpenGL rendering GPU acceleration
   - --device=dri
   # default linux minecraft world dirs
   - --filesystem=~/.minecraft/saves:ro
   - --filesystem=xdg-data/mcpelauncher/games/com.mojang/minecraftWorlds:ro
-
-  #for drag and drop world files
+  # drag and drop world files
   - --filesystem=host:ro
 
 cleanup:
@@ -64,6 +63,7 @@ modules:
           type: git
           tag-pattern: ^v?(\d+\.\d+\.\d+)(?:-[a-zA-Z0-9._-]+)?$
 
+      # other kbinani libs
       - type: git
         url: https://github.com/kbinani/libminecraft-file.git
         commit: f16f85893553e16f373f96e9033fec1a807b505c
@@ -79,7 +79,7 @@ modules:
         commit: 02db051ba84b6b71d7cc3eff4565870a989aec46
         dest: _deps/leveldb
 
-      #other libs
+      # other third party libs
       - type: git
         url: https://github.com/jarro2783/cxxopts.git
         # tag: v3.3.1
@@ -140,8 +140,9 @@ modules:
         sha256: 1b628d8651e381b0efa1ec1dd951b9e65e2870642ae6c803c3db379b10c51845
         dest: _deps/icu
 
-      #paths
+      # paths
       - type: patch
         path: linux-build.patch
+        
       - type: dir
         path: share
