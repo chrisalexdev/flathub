@@ -160,11 +160,25 @@ index fa225b0..01625e3 100644
    return juce::File::getSpecialLocation(juce::File::SpecialLocationType::tempDirectory).getChildFile("mcview");
  #else
    return juce::File::getSpecialLocation(juce::File::SpecialLocationType::tempDirectory);
+diff --git a/Source/GameDirectory.hpp b/Source/GameDirectory.hpp
+index 09968dd..28cd306 100644
+--- a/Source/GameDirectory.hpp
++++ b/Source/GameDirectory.hpp
+@@ -130,7 +130,8 @@ class GameDirectory {
+       float scale = std::min<float>(1, levelNameArea.getWidth() / width);
+       g.addTransform(juce::AffineTransform().scaled(scale, 1));
+     }
+-    levelName.draw(g, juce::Rectangle<float>(0, 0, std::numeric_limits<float>::max() * 0.5f, levelNameArea.getHeight()));
++    //levelName.draw(g, juce::Rectangle<float>(0, 0, std::numeric_limits<float>::max() * 0.5f, levelNameArea.getHeight()));
++    levelName.draw(g, juce::Rectangle<float>(0, 0, 100000.0f, (float)levelNameArea.getHeight())); // the text was hbugged out on linux
+     g.restoreState();
+ 
+     auto directoryNameArea = bounds.removeFromTop(lineHeight);
 diff --git a/Source/LocalizationHelper.hpp b/Source/LocalizationHelper.hpp
 index b13c04b..f645a25 100644
 --- a/Source/LocalizationHelper.hpp
 +++ b/Source/LocalizationHelper.hpp
-@@ -10,12 +10,18 @@ public:
+@@ -10,12 +10,18 @@ class LocalizationHelper {
      if (lang == 0x0411) {
        return Japanese();
      }
@@ -183,7 +197,7 @@ index b13c04b..f645a25 100644
      return nullptr;
  #else
      return nullptr;
-@@ -78,6 +84,9 @@ private:
+@@ -78,6 +84,9 @@ class LocalizationHelper {
    static juce::LocalisedStrings *Japanese() {
      return LoadLocalisedStrings(BinaryData::japanese_lang, BinaryData::japanese_langSize);
    }
@@ -211,7 +225,7 @@ diff --git a/Source/Settings.hpp b/Source/Settings.hpp
 index d79e0db..a5f0f0a 100644
 --- a/Source/Settings.hpp
 +++ b/Source/Settings.hpp
-@@ -210,6 +210,14 @@ public:
+@@ -210,6 +210,14 @@ class Settings {
    static juce::File ConfigDirectory() {
  #if JUCE_WINDOWS
      return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).getChildFile(".mcview");
@@ -226,3 +240,264 @@ index d79e0db..a5f0f0a 100644
  #else
      return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).getChildFile("Application Support").getChildFile(".mcview");
  #endif
+diff --git a/buildable on linux.md b/buildable on linux.md
+new file mode 100644
+index 0000000..0b10dfe
+--- /dev/null
++++ b/buildable on linux.md	
+@@ -0,0 +1,71 @@
++(NOTHING WAS DELETED ONLY ADDITIONS)
++# CMakeLists.txt
++l107
++```
++  #Resource/Shader/tile.vert #damn sS
++```
++l108
++```
++  #Resource/Shader/color.frag
++```
++l109
++```
++  Resource/shader/tile.vert
++```
++l110
++```
++  Resource/shader/color.frag
++```
++
++l196
++```
++    $<$<PLATFORM_ID:Linux>:atomic> #for linux
++```
++l199 //optional, did not do
++```
++    juce::juce_recommended_lto_flags #bothers it apparently, may comment
++
++# PNGWriter.cpp
++```
++l687
++```
++  //png_destroy_write_struct(&pngWriteStruct, &pngInfoStruct); // for linux and also safe for other platforms!!!!!!!!
++```
++l688
++```
++  png_destroy_write_struct((png_structpp)&pngWriteStruct, (png_infopp)&pngInfoStruct);
++```
++
++
++
++# to build
++
++```
++git clone -b linuxtest --recurse-submodules https://github.com/chrisalexdev/mcview
++cd mcview
++ln -s CMake cmake
++cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
++cmake --build build -j$(nproc)
++
++cd mcview/build/mcview_artefacts/Release/
++./mcview 
++```
++
++
++
++# build info
++
++from that point everything works but only by adding world directories, the default dirs being broken for linux
++technically the configs are in ```home/USER/.config/Application Support/.mcview``` but its not standard practice, them being :
++```USER/.config/mcview ```
++without the dot .  or 
++```USER/.mcview ```
++^= minecraft does this but avoid this its not pro
++
++the official unofficial minecraft bedrock port for linux uses those :
++```https://minecraft-linux.github.io/faq/index.html#where-are-my-worlds```
++(in USER*)
++Linux: ```~/.local/share/mcpelauncher/games/com.mojang/minecraftWorlds```
++Linux (Flatpak): ```~/.var/app/io.mrarm.mcpelauncher/data/mcpelauncher/games/com.mojang/minecraftWorlds```
++flarial (ai slop) stores at
++```~/.local/share/Flarial/Linux/compatdata/pfx/drive_c/users/steamuser/AppData/Roaming/Minecraft Bedrock/Users/*/games/com.mojang/minecraftWorlds```
+diff --git a/image/store/flathub/2j66d0s.png b/image/store/flathub/2j66d0s.png
+new file mode 100644
+index 0000000..2b55c4f
+Binary files /dev/null and b/image/store/flathub/2j66d0s.png differ
+diff --git a/image/store/flathub/b0whvxd.png b/image/store/flathub/b0whvxd.png
+new file mode 100644
+index 0000000..377c22b
+Binary files /dev/null and b/image/store/flathub/b0whvxd.png differ
+diff --git a/usable on linux.md b/usable on linux.md
+new file mode 100644
+index 0000000..5aa66c3
+--- /dev/null
++++ b/usable on linux.md	
+@@ -0,0 +1,170 @@
++(NOTHING WAS DELETED ONLY ADDITIONS)
++# File.hpp
++l17
++```
++#elif JUCE_LINUX
++```
++l18
++```
++  return File::getSpecialLocation(File::userHomeDirectory).getChildFile(".minecraft").getChildFile("saves");
++```
++
++## Bedrock support (non native but cool) (OPTIONAL BTW)
++### in windows here was a : 
++```
++  if (users.exists() && users.isDirectory()) {
++    juce::DirectoryIterator itr(users, false, "*", juce::File::findDirectories);
++    juce::String userId;
++    juce::String const digits = "0123456789";
++    while (itr.next()) {
++      auto sub = itr.getFile();
++      auto n = sub.getFileName();
++      if (n == u8"Shared") {
++        continue;
++      }
++      if (n.startsWith("-")) {
++        // Not sure if negative userId exists
++        if (n.length() == 1) {
++          continue;
++        }
++        if (!n.substring(1).containsOnly(digits)) {
++          continue;
++        }
++      } else {
++        if (!n.containsOnly(digits)) {
++          continue;
++        }
++      }
++      auto moj = sub.getChildFile("games").getChildFile("com.mojang");
++      if (!moj.exists() || !moj.isDirectory()) {
++        continue;
++      }
++      userId = n;
++      break;
++    }
++    if (userId.isNotEmpty()) {
++      return users.getChildFile(userId).getChildFile("games").getChildFile("com.mojang").getChildFile("minecraftWorlds");
++    }
++  }
++```
++
++### it was moved to another fonction bc it will be reused : 
++l25
++```
++static juce::File FindBedrockUserWorldsDirectory(juce::File const &users) { // extracted helper to reuse Users/<id>/games/com.mojang lookup on both windows and linux flarial
++  if (users.exists() && users.isDirectory()) {
++    juce::DirectoryIterator itr(users, false, "*", juce::File::findDirectories);
++    juce::String userId;
++    juce::String const digits = "0123456789";
++    while (itr.next()) {
++      auto sub = itr.getFile();
++      auto n = sub.getFileName();
++      if (n == u8"Shared") {
++        continue;
++      }
++      if (n.startsWith("-")) {
++        // Not sure if negative userId exists
++        if (n.length() == 1) {
++          continue;
++        }
++        if (!n.substring(1).containsOnly(digits)) {
++          continue;
++        }
++      } else {
++        if (!n.containsOnly(digits)) {
++          continue;
++        }
++      }
++      auto moj = sub.getChildFile("games").getChildFile("com.mojang");
++      if (!moj.exists() || !moj.isDirectory()) {
++        continue;
++      }
++      userId = n;
++      break;
++    }
++    if (userId.isNotEmpty()) {
++      return users.getChildFile(userId).getChildFile("games").getChildFile("com.mojang").getChildFile("minecraftWorlds");
++    }
++  }
++  return juce::File();
++}
++```
++
++### then we use it in 
++l67 (six.. roku nana)
++```
++  if (auto worlds = FindBedrockUserWorldsDirectory(users); worlds != juce::File()) { // REPLACED inline loop with helper call to avoid code duplication
++    return worlds;
++  }
++```
++l79
++```
++#elif JUCE_LINUX
++  auto home = juce::File::getSpecialLocation(juce::File::userHomeDirectory); // to resolve /home/<user> once for all linux bedrock paths
++  auto localShare = home.getChildFile(".local").getChildFile("share"); //to resolve ~/.local/share for native mcpelauncher and flarial (slop thuing)
++  juce::File candidates[] = { // list of standard mcpelauncher world paths in priority order
++      localShare.getChildFile("mcpelauncher").getChildFile("games").getChildFile("com.mojang").getChildFile("minecraftWorlds"), // Added native mcpelauncher worlds path
++      home.getChildFile(".var").getChildFile("app").getChildFile("io.mrarm.mcpelauncher").getChildFile("data").getChildFile("mcpelauncher").getChildFile("games").getChildFile("com.mojang").getChildFile("minecraftWorlds"), // flatpak mcpelauncher worlds path
++  };
++  for (auto const &dir : candidates) { // oop to check if native or flatpak mcpelauncher worlds directory exists at all
++    if (dir.exists() && dir.isDirectory()) {
++      return dir;
++    }
++  }
++  auto flarialUsers = localShare.getChildFile("Flarial/Linux/compatdata/pfx/drive_c/users/steamuser/AppData/Roaming/Minecraft Bedrock/Users"); // added flarial wine/proton prefix Users directory
++  if (auto worlds = FindBedrockUserWorldsDirectory(flarialUsers); worlds != juce::File()) { // scans flarial Users/* directory using the shared numeric userId helper
++    return worlds;
++  }
++  return candidates[0];
++```
++
++## other things
++l102
++```
++#if JUCE_WINDOWS || JUCE_LINUX //better
++```
++
++# Settings.hpp
++l213
++```
++#elif JUCE_LINUX // added so linux uses standard XDG config (~/.config/mcview) instead of macOS's Application Support thing
++```
++l214
++```
++    return juce::File::getSpecialLocation(juce::File::userApplicationDataDirectory).getChildFile("mcview"); // also supports ~/.var/app/<app-id>/config/mcview in Flatpak
++```
++
++# LeftPanel.hpp //optional not added
++//to make .folders visible in the file manager 
++//turns out its not needed besides in very specific cases bc JUCE actually CANNOT do that it canot force visible
++l123 (1 2 3)
++```
++#if JUCE_MAC || JUCE_LINUX
++```
++l232
++```
++#if JUCE_LINUX
++    flags = flags | juce::FileBrowserComponent::showsHiddenFiles;
++#endif
++```
++l248
++```
++#if JUCE_LINUX
++    flags = flags | juce::FileBrowserComponent::showsHiddenFiles;
++#endif
++```
++
++
++
++# to build
++
++```
++git clone -b linuxtest --recurse-submodules https://github.com/chrisalexdev/mcview
++cd mcview
++ln -s CMake cmake
++cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
++cmake --build build -j$(nproc)
++
++cd mcview/build/mcview_artefacts/Release/
++./mcview 
++```
