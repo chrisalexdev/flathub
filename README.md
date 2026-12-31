@@ -4,16 +4,13 @@ Minecraft: top-down 2D map viewer for Minecraft Java and Bedrock
 
 ![overworld](https://raw.githubusercontent.com/chrisalexdev/mcview/refs/heads/base/image/store/flathub/b0whvxd.png)
 ![nether](https://raw.githubusercontent.com/chrisalexdev/mcview/refs/heads/base/image/store/flathub/2j66d0s.png)
-![the_end](https://raw.githubusercontent.com/kbinani/mcview/master/image/ss3.png)
 
 # Install
 
-- Microsoft Store: https://www.microsoft.com/store/productId/9N91B7RLJV9F
-- App Store: https://apps.apple.com/us/app/mcview/id1471176644
 - Flathub : 
 
 # Build
-
+### from repo
 ```
 git clone -b base --recurse-submodules https://github.com/chrisalexdev/mcview
 cd mcview
@@ -25,9 +22,36 @@ cmake --build build -j$(nproc)
 cd mcview/build/mcview_artefacts/Release/
 ./mcview
 ```
+### flathub
+
 ```
-GIT_LFS_SKIP_SMUDGE=1 flatpak-builder --force-clean --user --install-deps-from=flathub --install ../mcview/flatpak io.github.kbinani.mcview.yml
+# 1. Clone the repository (use -b <branch> if building from a PR branch)
+git clone --depth 1 -b io.github.kbinani.mcview "https://github.com"chrisalexdev/flathub.git
+cd flathub
+
+# 2. Build and install for your current user
+GIT_LFS_SKIP_SMUDGE=1 flatpak-builder --user --install --install-deps-from=flathub --force-clean build-dir io.github.kbinani.mcview.yml
+
+# 3. Launch the installed app
+flatpak run io.github.kbinani.mcview
+
+# 4. (Optional) Clean up temporary build files afterward
+rm -rf .flatpak-builder build-dir
 ```
+
+# Maintenance
+
+`linux-build.patch`
+```
+curl -fL "https://github.com/"kbinani/mcview/compare/4.3.0-mac...chrisalexdev:base.diff -o linux-build.patch
+
+# Verify it downloaded the actual diff (and not "Not Found")
+head -n 15 linux-build.patch
+```
+
+`Releases`
+
+from `CHANGELOG` file
 
 # License
 
