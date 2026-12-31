@@ -18,7 +18,8 @@ sed -i '/^APPLICATIONS=/,/^update-desktop-database/d' bin/paladium-games
 # Strip unused JRE docs/sources to save ~15-30 MB
 rm -rf bin/usr/lib/jre/man bin/usr/lib/jre/src.zip
 # Clean up
-rm -rf squashfs-root "$APP_IMAGE"
+rm -rf squashfs-root/
+rm $APP_IMAGE
 
 
 
