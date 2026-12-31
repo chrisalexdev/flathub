@@ -25,7 +25,7 @@ cd mcview/build/mcview_artefacts/Release/
 ### flathub
 
 ```
-# 1. Clone the repository (use -b <branch> if building from a PR branch)
+# 1. Clone the repository
 git clone --depth 1 -b io.github.kbinani.mcview "https://github.com"chrisalexdev/flathub.git
 cd flathub
 
