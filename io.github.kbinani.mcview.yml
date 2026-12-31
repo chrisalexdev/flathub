@@ -59,6 +59,7 @@ modules:
         url: https://github.com/kbinani/mcview.git
         tag: 4.3.0-mac
         commit: a4f74931bea661a41a4047e0d9be922a8bddd540
+        disable-lfs: true #inherits it
         x-checker-data:
           type: git
           tag-pattern: ^v?(\d+\.\d+\.\d+)(?:-[a-zA-Z0-9._-]+)?$
