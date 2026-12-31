@@ -10,7 +10,7 @@ Minecraft: top-down 2D map viewer for Minecraft Java and Bedrock
 - Flathub : https://flathub.org/en/apps/io.github.kbinani.mcview
 
 # Build
-### from repo
+### by repo
 ```
 git clone -b base --recurse-submodules https://github.com/chrisalexdev/mcview
 cd mcview
@@ -22,20 +22,22 @@ cmake --build build -j$(nproc)
 cd mcview/build/mcview_artefacts/Release/
 ./mcview
 ```
-### flathub
-
+### by flatpak
 ```
-# 1. Clone the repository
-git clone --depth 1 -b io.github.kbinani.mcview "https://github.com"chrisalexdev/flathub.git
-cd flathub
+flatpak remote-add --user --if-not-exists flathub https://flathub.org
+```
+```
+# 1. Clone the Flathub PR branch into a dedicated folder
+git clone --depth 1 -b io.github.kbinani.mcview https://github.com mcview-flatpak
+cd mcview-flatpak
 
-# 2. Build and install for your current user
-GIT_LFS_SKIP_SMUDGE=1 flatpak-builder --user --install --install-deps-from=flathub --force-clean build-dir io.github.kbinani.mcview.yml
+# 2. Build and install for the current user (automatically installs required SDKs)
+flatpak-builder --user --install --install-deps-from=flathub --force-clean build-dir io.github.kbinani.mcview.yml
 
-# 3. Launch the installed app
+# 3. Run the application
 flatpak run io.github.kbinani.mcview
 
-# 4. (Optional) Clean up temporary build files afterward
+# 4. (Optional) Remove temporary build files to free disk space
 rm -rf .flatpak-builder build-dir
 ```
 
