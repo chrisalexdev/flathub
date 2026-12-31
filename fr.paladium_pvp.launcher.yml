@@ -18,16 +18,14 @@ finish-args:
 
   - --talk-name=org.kde.StatusNotifierWatcher
 
-  #launcher
+  # launcher
   - --persist=.paladium-games
   - --persist=paladium-games #bootstrap.log told smth
-  #game
+  # game
   - --persist=.paladium
   - --persist=.minecraft #avoids saving things issues
 
-  # - --filesystem=xdg-data/icons/hicolor/scalable/apps:create
-  - --filesystem=xdg-data/icons:create #doesnt work proprally without
-
+  - --filesystem=xdg-data/icons:create # flatpak-toggle-icon
 
 cleanup:
   - /include
@@ -41,7 +39,6 @@ modules:
     buildsystem: simple
 
     build-commands:
-      # - make -C squashfs-tools install INSTALL_DIR=/app/bin
       - make -C squashfs-tools install INSTALL_DIR=/app/bin CC="cc -std=gnu17" ZSTD_SUPPORT=1
       
     sources:
@@ -54,7 +51,6 @@ modules:
     buildsystem: simple
 
     build-commands:
-      #-D for permesisons, read or right ect
       # Install main executable
       - install -Dm755 ./apply_extra.sh /app/bin/apply_extra
       - install -Dm755 paladium-games /app/bin/paladium-games
@@ -64,22 +60,19 @@ modules:
       # Install Desktop Entry, AppStream MetaInfo, Icon, and License # en fait sur le xml
       - install -Dm644 applications/fr.paladium_pvp.launcher.desktop /app/share/applications/fr.paladium_pvp.launcher.desktop
       - install -Dm644 metainfo/fr.paladium_pvp.launcher.metainfo.xml /app/share/metainfo/fr.paladium_pvp.launcher.metainfo.xml
-      #base icons
+      # base icons
       - install -Dm644 icons/hicolor/scalable/apps/fr.paladium_pvp.launcher.svg /app/share/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher.svg
       - install -Dm644 icons/hicolor/256x256/apps/fr.paladium_pvp.launcher.png /app/share/icons/hicolor/256x256/apps/fr.paladium_pvp.launcher-256.png #keep
-      #other icons (larp) icon toggle
+      # other icons (larp)
       - install -Dm644 icons/hicolor/scalable/apps/fr.paladium_pvp.launcher.svg /app/share/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-default.svg
       - install -Dm644 icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic.svg /app/share/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic.svg
       - install -Dm644 icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic-full.svg /app/share/icons/hicolor/scalable/apps/fr.paladium_pvp.launcher-classic-full.svg
-      
-    # cleanup: already in .sh
-    #   - squashfs-root
 
     sources:
       - type: extra-data
         url: https://download.paladium-pvp.fr/games/launcher/Paladium%20Games%20Launcher.AppImage
         size: 40335864
-        sha256: f10b3f8e030d95815476eac02603425877bd18d5d4277184afd0ad5ce6607cda #uhhh will change if file name changes btw
+        sha256: f10b3f8e030d95815476eac02603425877bd18d5d4277184afd0ad5ce6607cda # watch out
         filename: paladium-games-launcher.appimage #les esapces de con ptn oskour #ET majuscules
 
       - type: script
