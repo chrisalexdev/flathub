@@ -31,6 +31,7 @@ modules:
       - > 
         cmake -S . -B build -G Ninja
         -DCMAKE_BUILD_TYPE=Release
+        -DBUILD_TESTING=OFF
         -DCPM_libminecraft-file_SOURCE=/run/build/mcview/_deps/libminecraft-file
         -DCPM_defer_SOURCE=/run/build/mcview/_deps/defer
         -DCPM_leveldb_SOURCE=/run/build/mcview/_deps/leveldb
@@ -44,7 +45,7 @@ modules:
         -DCPM_doctest_SOURCE=/run/build/mcview/_deps/doctest
         -DCPM_icu-cpm_SOURCE=/run/build/mcview/_deps/icu-cpm
         -DCPM_icu_SOURCE=/run/build/mcview/_deps/icu
-      - cmake --build build -j${FLATPAK_BUILDER_N_JOBS}
+      - cmake --build build --target mcview -j${FLATPAK_BUILDER_N_JOBS}
       # Install main executable
       - install -Dm755 build/mcview_artefacts/Release/mcview /app/bin/mcview
       # Install Desktop Entry, AppStream MetaInfo, Icon, and License
@@ -60,9 +61,27 @@ modules:
         tag: 4.3.0-mac
         commit: a4f74931bea661a41a4047e0d9be922a8bddd540
         disable-lfs: true #inherits it
+        disable-submodules: true #stupid je2be lfs
         x-checker-data:
           type: git
           tag-pattern: ^v?(\d+\.\d+\.\d+)(?:-[a-zA-Z0-9._-]+)?$
+
+      # git modules
+      - type: git
+        url: https://github.com/kbinani/colormap-shaders.git
+        commit: 28864f924f9eb20d4911cc32bc504c51905054c3
+        dest: ext/colormap-shaders
+
+      - type: git
+        url: https://github.com/kbinani/JUCE.git
+        commit: b9aa65445100a859a38e0c58e6e59e5b61eaa743
+        dest: ext/JUCE
+
+      - type: git
+        url: https://github.com/kbinani/je2be-core.git
+        commit: 979729bf18a6cdb6c462e4ef055dd82cf6f953c4
+        dest: ext/je2be-core
+        disable-lfs: true #this
 
       # other kbinani libs
       - type: git
