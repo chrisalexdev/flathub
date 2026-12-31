@@ -32,7 +32,7 @@ PALADIUM © 2026 Tous Droits Réservés
 the server is on a very old version of miencraft (1.7) so a few libraries have problems
 - "cant toggle fullscreen"
 
-  this is also a problem with the official app image, fixable in dysplay settings or use linux native `alt + F12` or `alt + F11` or `Super + F`, do **NOT** use `F11` to toggle fullscreen
+  this is also a problem with the official app image, fixable in dysplay settings or use linux native `alt + F12` or `alt + F11` or `Super + F`, do **NOT** use `F11` to toggle fullscreen, minecraft settings don't work
 - "blackflicker / no sound when closing or trying to fullscreen"
   
   see above or disable adaptive synch in dysplay settings
