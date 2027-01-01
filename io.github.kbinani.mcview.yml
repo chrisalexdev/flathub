@@ -11,8 +11,13 @@ finish-args:
   # uses OpenGL rendering GPU acceleration
   - --device=dri
   # default linux minecraft world dirs
-  - --filesystem=~/.minecraft/saves:ro
-  - --filesystem=xdg-data/mcpelauncher/games/com.mojang/minecraftWorlds:ro
+  # - --filesystem=~/.minecraft/saves:ro
+  # - --filesystem=xdg-data/mcpelauncher/games/com.mojang/minecraftWorlds:ro
+  
+  # drag and drop world dirs
+  - --filesystem=host
+  # because mcview uses the JUCE c++ library, its not compatible with flatpaks portals and needs to fully read all the filesystem, 
+  # additionnaly mcview writes a LOCK file to prevent loading a bedrock world that is currently open in minecraft, hance write permissions too
 
 cleanup:
   - /include
@@ -59,7 +64,7 @@ modules:
         tag: 4.3.0-mac
         commit: a4f74931bea661a41a4047e0d9be922a8bddd540
         disable-lfs: true #inherits it
-        disable-submodules: true #stupid je2be lfs
+        disable-submodules: true #je2be lfs
         x-checker-data:
           type: git
           tag-pattern: ^v?(\d+\.\d+\.\d+)(?:-[a-zA-Z0-9._-]+)?$
@@ -100,8 +105,6 @@ modules:
       # other third party libs
       - type: git
         url: https://github.com/jarro2783/cxxopts.git
-        # tag: v3.3.1
-        # commit: 3bf268481da8208d171d8908e6491459de3651d7
         commit: 44380e5a44706ab7347f400698c703eb2a196202
         dest: _deps/cxxopts
 
@@ -114,7 +117,6 @@ modules:
       - type: git
         url: https://github.com/zlib-ng/minizip-ng.git
         tag: 4.0.10
-        # commit: 7606d6e6c5de0b9de6a5ac7450d345d0b1a911be
         commit: f3ed731e27a97e30dffe076ed5e0537daae5c1bd
         dest: _deps/minizip
 
@@ -132,7 +134,6 @@ modules:
         url: https://github.com/ebiggers/libdeflate.git
         tag: v1.25
         commit: c8c56a20f8f621e6a966b716b31f1dedab6a41e3
-        # commit: 495fee110ebb48a5eb63b75fd67e42b2955871e2
         dest: _deps/libdeflate
 
       - type: git
@@ -145,7 +146,6 @@ modules:
         url: https://github.com/doctest/doctest.git
         tag: v2.4.12
         commit: 1da23a3e8119ec5cce4f9388e91b065e20bf06f5
-        # commit: b7c21ec5ceeadb4951b00396fc1e4632dd3942c3
         dest: _deps/doctest
 
       - type: git
