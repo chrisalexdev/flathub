@@ -8,13 +8,13 @@ finish-args:
   - --share=ipc
   - --socket=fallback-x11
   - --socket=wayland
-  # uses OpenGL rendering GPU acceleration
+  # Uses OpenGL rendering GPU acceleration
   - --device=dri
-  # default linux minecraft world dirs
+  # Default linux minecraft world dirs
   # - --filesystem=~/.minecraft/saves:ro
   # - --filesystem=xdg-data/mcpelauncher/games/com.mojang/minecraftWorlds:ro
   
-  # drag and drop world dirs
+  # Drag and drop world dirs
   - --filesystem=host
   # because mcview uses the JUCE c++ library, its not compatible with flatpaks portals and needs to fully read all the filesystem, 
   # additionnaly mcview writes a LOCK file to prevent loading a bedrock world that is currently open in minecraft, hance write permissions too
@@ -30,7 +30,8 @@ modules:
   - name: mcview
     buildsystem: simple
     build-commands:
-      - ln -s CMake cmake  #(linux case)
+      - ln -s CMake cmake # Linux case
+      # Disabled debug and tests to reduce build size
       - > 
         cmake -S . -B build -G Ninja
         -DCMAKE_BUILD_TYPE=Release
@@ -63,13 +64,13 @@ modules:
         url: https://github.com/kbinani/mcview.git
         tag: 4.3.0-mac
         commit: a4f74931bea661a41a4047e0d9be922a8bddd540
-        disable-lfs: true #inherits it
-        disable-submodules: true #je2be lfs
+        disable-lfs: true
+        disable-submodules: true # Je2Be LFS
         x-checker-data:
           type: git
           tag-pattern: ^v?(\d+\.\d+\.\d+)(?:-[a-zA-Z0-9._-]+)?$
 
-      # git modules
+      # Git modules
       - type: git
         url: https://github.com/kbinani/colormap-shaders.git
         commit: 28864f924f9eb20d4911cc32bc504c51905054c3
@@ -86,7 +87,7 @@ modules:
         dest: ext/je2be-core
         disable-lfs: true #this
 
-      # other kbinani libs
+      # Other kbinani libs
       - type: git
         url: https://github.com/kbinani/libminecraft-file.git
         commit: f16f85893553e16f373f96e9033fec1a807b505c
@@ -102,7 +103,7 @@ modules:
         commit: 02db051ba84b6b71d7cc3eff4565870a989aec46
         dest: _deps/leveldb
 
-      # other third party libs
+      # Other third party libs
       - type: git
         url: https://github.com/jarro2783/cxxopts.git
         commit: 44380e5a44706ab7347f400698c703eb2a196202
@@ -158,7 +159,7 @@ modules:
         sha256: 1b628d8651e381b0efa1ec1dd951b9e65e2870642ae6c803c3db379b10c51845
         dest: _deps/icu
 
-      # paths
+      # Paths
       - type: patch
         path: linux-build.patch
         
