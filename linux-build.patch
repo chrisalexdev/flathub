@@ -175,10 +175,10 @@ index 09968dd..28cd306 100644
  
      auto directoryNameArea = bounds.removeFromTop(lineHeight);
 diff --git a/Source/LocalizationHelper.hpp b/Source/LocalizationHelper.hpp
-index b13c04b..f645a25 100644
+index b13c04b..db91e4a 100644
 --- a/Source/LocalizationHelper.hpp
 +++ b/Source/LocalizationHelper.hpp
-@@ -10,12 +10,18 @@ class LocalizationHelper {
+@@ -10,12 +10,26 @@ class LocalizationHelper {
      if (lang == 0x0411) {
        return Japanese();
      }
@@ -194,10 +194,18 @@ index b13c04b..f645a25 100644
 +    else if ([language isEqualToString:@"fr-FR"]) {
 +      return French();
 +    }
++    return nullptr;
++#elif JUCE_LINUX
++    auto lang = juce::SystemStats::getUserLanguage().toLowerCase();
++    if (lang.startsWith("ja")) {
++      return Japanese();
++    } else if (lang.startsWith("fr")) {
++      return French();
++    }
      return nullptr;
  #else
      return nullptr;
-@@ -78,6 +84,9 @@ class LocalizationHelper {
+@@ -78,6 +92,9 @@ class LocalizationHelper {
    static juce::LocalisedStrings *Japanese() {
      return LoadLocalisedStrings(BinaryData::japanese_lang, BinaryData::japanese_langSize);
    }
@@ -325,6 +333,10 @@ diff --git a/image/store/flathub/b0whvxd.png b/image/store/flathub/b0whvxd.png
 new file mode 100644
 index 0000000..377c22b
 Binary files /dev/null and b/image/store/flathub/b0whvxd.png differ
+diff --git a/image/store/flathub/bz7qdbp.png b/image/store/flathub/bz7qdbp.png
+new file mode 100644
+index 0000000..6103c75
+Binary files /dev/null and b/image/store/flathub/bz7qdbp.png differ
 diff --git a/usable on linux.md b/usable on linux.md
 new file mode 100644
 index 0000000..5aa66c3
