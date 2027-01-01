@@ -9,6 +9,18 @@ Minecraft: top-down 2D map viewer for Minecraft Java and Bedrock
 
 - Flathub : https://flathub.org/en/apps/io.github.kbinani.mcview
 
+# Known issues / FAQ
+
+- Where is the config directory located?
+  
+  Check `~/.var/app/io.github.kbinani.mcview/config/mcview`
+
+- I can't drag and drop bedrock world directories
+
+  this feature was disabled for security reasons, requireing full read an write access to your computer, use `Flatseal` from `flatpak`, or `sudo flatpak override io.github.kbinani.mcview --filesystem=host`
+
+  this is due to the fact that mcview write a LOCK file to prevent loading a world that is currently open in minecraft
+
 # Build
 ### by repo
 ```
