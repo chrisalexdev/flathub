@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-    <!-- flatpak -->
+    <!-- flatpak required -->
   <id>io.github.kbinani.mcview</id>
   
   <name>mcview</name>
@@ -15,6 +15,9 @@
   <description>
     <p>
       Minecraft: top-down 2D map viewer for Minecraft Java and Bedrock
+    </p>
+    <p>
+      This flatpak is based on the linux port of mcview with linux default minecraft directories and has additional french localisation
     </p>
   </description>
   
@@ -46,7 +49,7 @@
 
   <url type="homepage">https://github.com/kbinani/mcview</url>
   <url type="vcs-browser">https://github.com/kbinani/mcview</url>
-  <url type="bugtracker">https://github.com/chrisalexdev/mcview/issues/new</url>
+  <url type="bugtracker">https://github.com/chrisalexdev/mcview/issues</url>
   <url type="contact">mailto:kbinani.bt@gmail.com</url>
 
 
@@ -55,7 +58,6 @@
   <translation type="gettext">mcview</translation>
 
   <branding>
-    <!-- #586166 #213038 . -->
     <color type="primary" scheme_preference="light">#5c686f</color>
     <color type="primary" scheme_preference="dark">#252f34</color>
   </branding>
@@ -63,17 +65,15 @@
   <supports>
     <control>pointing</control>
     <control>keyboard</control>
-    <!-- <control>gamepad</control> ? -->
   </supports>
     
   <requires>
-       <!-- <display_length compare="ge">2</display_length> -->
     <internet>offline-only</internet>
   </requires>
 
   <provides>
     <binary>mcview</binary>
-    <!-- maybe other libs for later? -->
+    <!--TODO maybe other libs for later? -->
   </provides>
   <update_contact>pro.chrisalex@gmail.com</update_contact>
 
