@@ -13,8 +13,6 @@ finish-args:
   # default linux minecraft world dirs
   - --filesystem=~/.minecraft/saves:ro
   - --filesystem=xdg-data/mcpelauncher/games/com.mojang/minecraftWorlds:ro
-  # drag and drop world files
-  - --filesystem=host:ro
 
 cleanup:
   - /include
