@@ -8,7 +8,7 @@ Minecraft: top-down 2D map viewer for Minecraft Java and Bedrock
 
 # Install
 
-- Flathub : https://flathub.org/en/apps/io.github.kbinani.mcview
+- Flathub : https://flathub.org/apps/io.github.kbinani.mcview
 
 # Known issues / FAQ
 
