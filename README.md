@@ -15,11 +15,13 @@ Minecraft: top-down 2D map viewer for Minecraft Java and Bedrock
   
   Check `~/.var/app/io.github.kbinani.mcview/config/mcview`
 
-- I can't drag and drop bedrock world directories
+- I can't drag and drop java and bedrock world directories
 
   this feature was disabled for security reasons, requireing full read an write access to your computer, use `Flatseal` from `flatpak`, or `sudo flatpak override io.github.kbinani.mcview --filesystem=host`
 
-  this is due to the fact that mcview write a LOCK file to prevent loading a world that is currently open in minecraft
+
+  because mcview uses the JUCE c++ library, its not compatible with flatpaks portals and needs to fully read all the filesystem, 
+  additionnaly mcview writes a LOCK file to prevent loading a bedrock world that is currently open in minecraft, hance write permissions too
 
 # Build
 ### by repo
