@@ -17,7 +17,7 @@
       Minecraft: top-down 2D map viewer for Minecraft Java and Bedrock
     </p>
     <p>
-      This flatpak is based on the linux port of mcview with linux default minecraft directories and has additional french localisation
+      This flatpak is based on the linux port of mcview with linux default minecraft directories and has additional french localisation, see Known issues / FAQ
     </p>
   </description>
   
