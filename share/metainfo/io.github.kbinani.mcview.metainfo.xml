@@ -58,8 +58,9 @@
   <translation type="gettext">mcview</translation>
 
   <branding>
-    <color type="primary" scheme_preference="light">#5c686f</color>
-    <color type="primary" scheme_preference="dark">#252f34</color>
+      <!-- was #5c686f #252f34 -->
+    <color type="primary" scheme_preference="light">#2a4a87</color>
+    <color type="primary" scheme_preference="dark">#50952c</color>
   </branding>
 
   <supports>
